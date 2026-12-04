@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অধ্যায়ভিত্তিক MCQ টেস্ট – BGS-AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#f4f9f8;--card:#fff;--ink:#132a27;--mute:#4d6b66;--brand:#0f766e;--brand-ink:#fff;--bub:#e0f2f1;--line:#cce3e0;--ok:#16a34a;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1a19;--card:#142624;--ink:#e4f1ef;--mute:#8fb0ab;--brand:#2dd4bf;--brand-ink:#072420;--bub:#1a3633;--line:#254743;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Kalpurush",system-ui,sans-serif;line-height:1.65}
+.topbar{text-align:center;padding:12px;border-bottom:1px solid var(--line);background:var(--card);font-weight:700;color:var(--brand);font-size:1.05rem}
+.wrap{max-width:960px;margin:18px auto;padding:0 16px 50px}
+.pill-btn{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--bub);border:1px solid var(--brand);color:var(--brand);text-decoration:none;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:1.65rem}
+.sub{margin:0 0 18px;color:var(--mute);font-size:.95rem}
+.tabs{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:.15s}
+.tab.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.notice{background:var(--bub);border:1px solid var(--brand);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:.92rem;display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:.15s}
+.ccard:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.07)}
+.cnum{color:var(--brand);font-weight:700;font-size:.88rem;margin-bottom:4px}
+.ctitle{font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.ccount{color:var(--mute);font-size:.85rem}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:.92rem;margin-bottom:14px;font-weight:700}
+.timer-pill{background:var(--bub);border:1px solid var(--brand);color:var(--brand);padding:4px 12px;border-radius:999px;font-weight:700}
+.timer-pill.low{background:rgba(220,38,38,.15);border-color:var(--bad);color:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+.qtext{font-weight:700;font-size:1.2rem;margin-bottom:18px;line-height:1.6;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:flex;align-items:center;gap:10px;font-size:1rem;transition:.15s}
+.opt:hover{border-color:var(--brand)}
+.opt.correct{background:rgba(22,163,74,.14);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:rgba(220,38,38,.14);border-color:var(--bad);color:var(--bad);font-weight:700}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bub);display:none}
+.fb.ok{border-color:var(--ok);background:rgba(22,163,74,.12)}
+.fb.bad{border-color:var(--bad);background:rgba(220,38,38,.12)}
+.fb-title{font-weight:700;font-size:1rem;margin-bottom:6px}
+#fbExp{margin-top:4px;font-size:0.95rem;color:var(--ink);line-height:1.5}
+.btn{padding:11px 20px;border-radius:12px;border:0;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;cursor:pointer;font-size:.95rem;margin-top:16px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.res-big{font-size:2.1rem;font-weight:700;color:var(--brand);margin:6px 0}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.wcard .wq{font-weight:700;margin-bottom:6px;white-space:pre-line}
+.wcard .wa{color:var(--ok);font-weight:700;font-size:.92rem;margin-bottom:4px}
+.wcard .we{color:var(--mute);font-size:.88rem}
+.act-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="topbar">BGS-AI – তোমার বাংলাদেশ ও বিশ্বপরিচয় শিক্ষক</div>
+<div class="wrap">
+  <div id="homeView">
+    <a href="index.html" class="pill-btn">← প্রশ্ন করো</a>
+    <h1>🇧🇩 অধ্যায়ভিত্তিক বোর্ড MCQ টেস্ট (৩০ প্রশ্ন)</h1>
+    <p class="sub">বোর্ড পরীক্ষার নিয়ম অনুযায়ী প্রতিটি অধ্যায়ে নির্দিষ্ট ৩০টি প্রশ্ন এবং কুইজ শুরু হওয়ার সাথে সাথেই অটোমেটিক ৩০:০০ মিনিট সময় পাবে।</p>
+    <div class="tabs">
+      <button class="tab active" id="tabBook" onclick="setMode('book')">📗 বইয়ের প্রশ্ন (৩০টি)</button>
+      <button class="tab" id="tabAi" onclick="setMode('ai')">🤖 AI-নির্মিত প্রশ্ন (৩০টি)</button>
+    </div>
+    <div class="notice" id="aiNotice">প্রতিবার AI পাঠ্যবইয়ের নোট থেকে বোর্ড স্ট্যান্ডার্ড ঠিক ৩০টি নতুন প্রশ্ন বানায় (সময়: ৩০:০০ মিনিট)।</div>
+    <div class="grid" id="chapGrid"></div>
+  </div>
+
+  <div id="quizView" style="display:none">
+    <button class="pill-btn" onclick="backToChapters()">← অধ্যায় তালিকায় ফিরে যাও</button>
+    <div id="loadingBox" style="text-align:center;padding:40px 10px;font-weight:700;color:var(--brand);font-size:1.1rem"></div>
+    <div id="questionArea" style="display:none">
+      <div class="qmeta">
+        <span id="qChapTag">অধ্যায় ১</span>
+        <span class="timer-pill" id="timerBadge">⏱️ সময় বাকি: 30:00</span>
+        <span id="qProgress">প্রশ্ন 1 / 30</span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="optList"></div>
+      <div class="fb" id="fbBox">
+        <div class="fb-title" id="fbTitle"></div>
+        <div id="fbExp"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none" onclick="nextQuestion()">পরবর্তী প্রশ্ন →</button>
+    </div>
+  </div>
+
+  <div id="resultView" style="display:none">
+    <button class="pill-btn" onclick="backToChapters()">← অধ্যায় তালিকায় ফিরে যাও</button>
+    <div id="resChapLabel" style="color:var(--mute);font-weight:700"></div>
+    <div class="res-big" id="resScoreBig">0 / 30 (0%)</div>
+    <div id="resMsg" style="color:var(--mute);margin-bottom:18px"></div>
+    <div id="wrongSection" style="display:none">
+      <h3 style="margin:0 0 12px;font-size:1.05rem">যে প্রশ্নগুলো ভুল বা বাদ পড়েছে</h3>
+      <div id="wrongList"></div>
+    </div>
+    <div class="act-row">
+      <button class="btn" onclick="startChapter(activeChapIdx)">আবার টেস্ট দাও</button>
+      <button class="btn sec" id="retryWrongBtn" style="display:none" onclick="beginSession([...wrongQuestions])">ভুলগুলো আবার</button>
+      <button class="btn sec" onclick="backToChapters()">অন্য অধ্যায়</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const chapters = [
+  { num: "অধ্যায় ১", title: "পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (১৯৪৭-১৯৭০)", keywords: ["ভাষা আন্দোলন", "১৯৫২", "২১শে ফেব্রুয়ারি", "তমদ্দুন মজলিশ", "যুক্তফ্রন্ট", "১৯৫৪", "২১ দফা", "সামরিক শাসন", "আইয়ুব খান", "মৌলিক গণতন্ত্র", "ছয় দফা", "১৯৬৬", "আগরতলা মামলা", "১৯৬৮", "ঊনসত্তরের গণঅভ্যুত্থান", "১৯৬৯", "আসাদ", "মতিউর", "সার্জেন্ট জহুরুল হক", "ড. শামসুজ্জোহা", "১৯৭০-এর নির্বাচন", "আওয়ামী লীগ"] },
+  { num: "অধ্যায় ২", title: "স্বাধীন বাংলাদেশ", keywords: ["৭ই মার্চের ভাষণ", "বঙ্গবন্ধু শেখ মুজিবুর রহমান", "অপারেশন সার্চলাইট", "২৫শে মার্চ", "২৬শে মার্চ", "স্বাধীনতার ঘোষণা", "মুজিবনগর সরকার", "১০ই এপ্রিল", "১৭ই এপ্রিল", "মুক্তিবাহিনী", "সেক্টর", "বীরশ্রেষ্ঠ", "সাতজন বীরশ্রেষ্ঠ", "যৌথ বাহিনী", "১৬ই ডিসেম্বর", "আত্মসমর্পণ", "১৯৭২-এর সংবিধান", "স্বদেশ প্রত্যাবর্তন", "যুদ্ধবিধ্বস্ত দেশ পুনর্গঠন"] },
+  { num: "অধ্যায় ৩", title: "সৌরজগৎ ও ভূমণ্ডল", keywords: ["সৌরজগৎ", "সূর্য", "গ্রহ", "বুধ", "শুক্র", "পৃথিবী", "মঙ্গল", "বৃহস্পতি", "শনি", "ইউরেনাস", "নেপচুন", "অক্ষরেখা", "নিরক্ষরেখা", "কর্কটক্রান্তি", "মকরক্রান্তি", "দ্রাঘিমারেখা", "মূলমধ্যরেখা", "গ্রিনিচ", "প্রতিপাদ স্থান", "আন্তর্জাতিক তারিখ রেখা", "আহ্নিক গতি", "বার্ষিক গতি", "ঋতু পরিবর্তন", "জোয়ার-ভাটা"] },
+  { num: "অধ্যায় ৪", title: "বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু", keywords: ["ভূপ্রকৃতি", "টারশিয়ারি যুগের পাহাড়সমূহ", "প্লাইস্টোসিন কালের সোপানসমূহ", "বরেন্দ্রভূমি", "মধুপুর ও ভাওয়াল গড়", "লালমাই পাহাড়", "সাম্প্রতিক কালের প্লাবন সমভূমি", "মৌসুমি জলবায়ু", "গ্রীষ্মকাল", "বর্ষাকাল", "শীতকাল", "কালবৈশাখী", "ভূমিকম্প", "জলবায়ু পরিবর্তন"] },
+  { num: "অধ্যায় ৫", title: "বাংলাদেশের নদ-নদী ও প্রাকৃতিক সম্পদ", keywords: ["পদ্মা", "ব্রহ্মপুত্র", "যমুনা", "মেঘনা", "কর্ণফুলী", "তিস্তা", "সুরমা", "কুশিয়ারা", "নদীভাঙন", "পানি সম্পদ", "বনভূমি", "সুন্দরবন", "ক্রান্তীয় চিরহরিৎ", "পাতাঝরা বন", "খনিজ সম্পদ", "প্রাকৃতিক গ্যাস", "কয়লা", "সৌরশক্তি"] },
+  { num: "অধ্যায় ৬", title: "রাষ্ট্র, নাগরিকতা ও আইন", keywords: ["রাষ্ট্রের উপাদান", "জনসমষ্টি", "নির্দিষ্ট ভূখণ্ড", "সরকার", "সার্বভৌমত্ব", "রাষ্ট্রের কার্যাবলি", "অপরিহার্য বা মুখ্য কাজ", "কল্যাণমূলক বা ঐচ্ছিক কাজ", "নাগরিক ও নাগরিকতা", "সুনাগরিক", "আইনের উৎস", "প্রথা", "ধর্ম", "বিচারকের রায়", "আইনসভা", "তথ্য অধিকার আইন ২০০৯"] },
+  { num: "অধ্যায় ৭", title: "বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা", keywords: ["শাসন বিভাগ", "আইন বিভাগ", "বিচার বিভাগ", "রাষ্ট্রপতি", "প্রধানমন্ত্রী", "মন্ত্রিপরিষদ", "জাতীয় সংসদ", "৩৫০ আসন", "সংরক্ষিত মহিলা আসন", "স্পিকার", "সুপ্রিম কোর্ট", "আপিল বিভাগ", "হাইকোর্ট বিভাগ", "সচিবালয়", "বিভাগীয় প্রশাসন", "জেলা প্রশাসক", "উপজেলা প্রশাসন", "স্থানীয় স্বায়ত্তশাসন", "ইউনিয়ন পরিষদ", "সিটি কর্পোরেশন"] },
+  { num: "অধ্যায় ৮", title: "বাংলাদেশের গণতন্ত্র ও নির্বাচন", keywords: ["গণতন্ত্র", "প্রত্যক্ষ গণতন্ত্র", "পরোক্ষ বা প্রতিনিধিত্বমূলক গণতন্ত্র", "রাজনৈতিক দল", "নির্বাচন", "প্রত্যক্ষ নির্বাচন", "পরোক্ষ নির্বাচন", "নির্বাচন কমিশন", "প্রধান নির্বাচন কমিশনার", "নির্বাচনি আচরণবিধি", "ভোটাধিকার"] },
+  { num: "অধ্যায় ৯", title: "জাতিসংঘ ও বাংলাদেশ", keywords: ["জাতিসংঘ প্রতিষ্ঠা", "২৪শে অক্টোবর ১৯৪৫", "সাধারণ পরিষদ", "নিরাপত্তা পরিষদ", "স্থায়ী সদস্য", "ভেটো ক্ষমতা", "অর্থনৈতিক ও সামাজিক পরিষদ", "অছি পরিষদ", "আন্তর্জাতিক আদালত", "সচিবালয়", "মহাসচিব", "জাতিসংঘে বাংলাদেশ", "১৯৭৪", "শান্তিরক্ষা মিশন", "CEDAW সনদ", "নারীর প্রতি বৈষম্য বিলোপ"] },
+  { num: "অধ্যায় ১০", title: "টেকসই উন্নয়ন অভীষ্ট (SDG)", keywords: ["টেকসই উন্নয়ন অভীষ্ট", "SDG", "MDG", "১৭টি লক্ষ্য", "১৬৯টি সুনির্দিষ্ট লক্ষ্যমাত্রা", "দারিদ্র্য বিলোপ", "ক্ষুধামুক্তি", "গুণগত শিক্ষা", "জেন্ডার সমতা", "জলবায়ু কার্যক্রম", "অংশীদারিত্ব", "২০৩০ এজেন্ডা"] },
+  { num: "অধ্যায় ১১", title: "জাতীয় সম্পদ ও অর্থনৈতিক ব্যবস্থা", keywords: ["সম্পদ", "ব্যক্তিগত সম্পদ", "সমষ্টিগত সম্পদ", "জাতীয় সম্পদ", "আন্তর্জাতিক সম্পদ", "অর্থনৈতিক ব্যবস্থা", "ধনতান্ত্রিক অর্থব্যবস্থা", "সমাজতান্ত্রিক অর্থব্যবস্থা", "মিশ্র অর্থব্যবস্থা", "ইসলামি অর্থব্যবস্থা"] },
+  { num: "অধ্যায় ১২", title: "অর্থনৈতিক নির্দেশকসমূহ ও বাংলাদেশের অর্থনীতির প্রকৃতি", keywords: ["মোট দেশজ উৎপাদন", "GDP", "মোট জাতীয় উৎপাদন", "GNP", "মাথাপিছু আয়", "অর্থনৈতিক প্রবৃদ্ধি", "উন্নয়নশীল দেশ", "কৃষি খাত", "শিল্প খাত", "সেবা খাত", "রেমিট্যান্স", "বৈদেশিক বাণিজ্য"] },
+  { num: "অধ্যায় ১৩", title: "বাংলাদেশ সরকারের অর্থ ও ব্যাংক ব্যবস্থা", keywords: ["সরকারি অর্থব্যবস্থা", "আয়ের উৎস", "কর রাজস্ব", "কর বহির্ভূত রাজস্ব", "মূল্য সংযোজন কর", "VAT", "আয়কর", "বাণিজ্য শুল্ক", "বাজেট", "চলতি বাজেট", "মূলধনি বাজেট", "সুষম বাজেট", "অসম বাজেট", "ব্যাংক", "কেন্দ্রীয় ব্যাংক", "বাংলাদেশ ব্যাংক", "বাণিজ্যিক ব্যাংক", "কৃষি ব্যাংক"] },
+  { num: "অধ্যায় ১৪", title: "বাংলাদেশের পরিবার কাঠামো ও সামাজিকীকরণ", keywords: ["পরিবার", "একক পরিবার", "যৌথ পরিবার", "বর্ধিত পরিবার", "পিতৃতান্ত্রিক", "মাতৃতান্ত্রিক", "সামাজিকীকরণ", "সামাজিকীকরণের মাধ্যম", "পরিবার", "সমবয়সী সঙ্গী", "শিক্ষাপ্রতিষ্ঠান", "গণমাধ্যম", "তথ্যপ্রযুক্তি"] },
+  { num: "অধ্যায় ১৫", title: "বাংলাদেশের সামাজিক পরিবর্তন", keywords: ["সামাজিক পরিবর্তন", "প্রাকৃতিক উপাদান", "জৈবিক উপাদান", "সাংস্কৃতিক উপাদান", "শিক্ষা", "প্রযুক্তি", "যোগাযোগ", "শিল্পায়ন ও নগরায়ন", "নারীর ক্ষমতায়ন"] },
+  { num: "অধ্যায় ১৬", title: "বাংলাদেশের সামাজিক সমস্যা ও এর প্রতিকার", keywords: ["সামাজিক নৈরাজ্য", "মূল্যবোধের অবক্ষয়", "কিশোর অপরাধ", "মাদকাসক্তি", "সড়ক দুর্ঘটনা", "নারীর প্রতি সহিংসতা", "যৌতুক", "বাল্যবিবাহ", "এইডস (AIDS)", "দুর্নীতি", "প্রতিরোধ ও প্রতিকার"] }
+];
+
+const labels = ['ক', 'খ', 'গ', 'ঘ'];
+const TOTAL_QUESTIONS = 30;
+const QUIZ_MINUTES = 30;
+
+let mode = 'book';
+let activeChapIdx = 0;
+let activeList = [];
+let curIdx = 0;
+let score = 0;
+let wrongQuestions = [];
+let answeredCurrent = false;
+let timeLeft = 0;
+let timerInterval = null;
+let timeExpired = false;
+
+function renderChapters() {
+  const grid = document.getElementById('chapGrid');
+  if (!grid) return;
+  grid.innerHTML = chapters.map((c, i) => `
+    <div class="ccard" onclick="startChapter(${i})">
+      <div class="cnum">${c.num}</div>
+      <div class="ctitle">${c.title}</div>
+      <div class="ccount">${mode === 'book' ? '📗 ৩০টি বইয়ের প্রশ্ন · ৩০ মিনিট' : '🤖 ৩০টি AI প্রশ্ন · ৩০ মিনিট'}</div>
+    </div>
+  `).join('');
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('tabBook').classList.toggle('active', m === 'book');
+  document.getElementById('tabAi').classList.toggle('active', m === 'ai');
+  document.getElementById('aiNotice').style.display = m === 'ai' ? 'block' : 'none';
+  renderChapters();
+}
+
+function backToChapters() {
+  clearInterval(timerInterval);
+  document.getElementById('quizView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('homeView').style.display = 'block';
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeExpired = false;
+  timeLeft = QUIZ_MINUTES * 60;
+  updateTimerUI();
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateTimerUI();
+      clearInterval(timerInterval);
+      timeExpired = true;
+      for (let i = curIdx; i < activeList.length; i++) {
+        if (i === curIdx && answeredCurrent) continue;
+        wrongQuestions.push(activeList[i]);
+      }
+      showResult();
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+  const s = String(timeLeft % 60).padStart(2, '0');
+  const badge = document.getElementById('timerBadge');
+  if (badge) {
+    badge.textContent = `⏱️ সময় বাকি: ${m}:${s}`;
+    badge.classList.toggle('low', timeLeft <= 60);
+  }
+}
+
+function normalizeAnswerText(str) {
+  return String(str || '')
+    .replace(/^[কখগঘabcdABCD][).:\-\s]+/, '')
+    .replace(/['"“”‘’।.,]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function resolveVerifiedAns(options, rawAns, correctAnswerText, expText) {
+  const normOpts = options.map(normalizeAnswerText);
+  if (correctAnswerText && typeof correctAnswerText === 'string') {
+    const target = normalizeAnswerText(correctAnswerText);
+    if (target) {
+      const exactIdx = normOpts.findIndex((o) => o === target);
+      if (exactIdx !== -1) return exactIdx;
+      const partialIdx = normOpts.findIndex((o) => o.includes(target) || target.includes(o));
+      if (partialIdx !== -1) return partialIdx;
+    }
+  }
+  const idx = Number.isInteger(rawAns) && rawAns >= 0 && rawAns <= 3 ? rawAns : 0;
+  if (expText && typeof expText === 'string') {
+    const normExp = normalizeAnswerText(expText);
+    const matched = [];
+    normOpts.forEach((optNorm, i) => {
+      if (optNorm.length >= 2 && normExp.includes(optNorm)) matched.push(i);
+    });
+    if (matched.length === 1 && matched[0] !== idx) return matched[0];
+  }
+  return idx;
+}
+
+function repairJsonText(jsonStr) {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+
+  for (let i = 0; i < jsonStr.length; i++) {
+    const ch = jsonStr[i];
+
+    if (escaped) {
+      if (!/["\\/bfnrtu]/.test(ch)) {
+        out = out.slice(0, -1) + '\\\\' + ch;
+      } else {
+        out += ch;
+      }
+      escaped = false;
+      continue;
+    }
+
+    if (ch === '\\') {
+      if (!inString) {
+        out += '\\\\';
+      } else {
+        out += ch;
+        escaped = true;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      if (!inString) {
+        inString = true;
+        out += ch;
+      } else {
+        let j = i + 1;
+        while (j < jsonStr.length && /\s/.test(jsonStr[j])) j++;
+        const nextChar = jsonStr[j];
+        if (
+          nextChar === ':' ||
+          nextChar === ',' ||
+          nextChar === ']' ||
+          nextChar === '}' ||
+          j >= jsonStr.length
+        ) {
+          inString = false;
+          out += ch;
+        } else {
+          out += '\\"';
+        }
+      }
+      continue;
+    }
+
+    if (inString && (ch === '\n' || ch === '\r')) {
+      if (ch === '\r' && jsonStr[i + 1] === '\n') i++;
+      out += '\\n';
+      continue;
+    }
+
+    out += ch;
+  }
+
+  if (inString) out += '"';
+
+  return out
+    .replace(/"\s+"/g, '", "')
+    .replace(/([\]}"0-9eE])\s*\n?\s*([\[{"])/g, (match, prev, curr) => {
+      if ((prev === ':' || prev === ',') || (curr === ':' || curr === ',')) return match;
+      if (prev === '{' || prev === '[') return match;
+      return `${prev}, ${curr}`;
+    })
+    .replace(/,\s*([\]}])/g, '$1');
+}
+
+function extractQuestionObjects(text) {
+  const results = [];
+  let depth = 0;
+  let start = -1;
+  let inStr = false;
+  let esc = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (esc) { esc = false; continue; }
+    if (c === '\\') { esc = true; continue; }
+    if (c === '"') { inStr = !inStr; continue; }
+    if (inStr) continue;
+
+    if (c === '{') {
+      if (depth === 0) start = i;
+      depth++;
+    } else if (c === '}') {
+      depth--;
+      if (depth === 0 && start !== -1) {
+        const chunk = text.slice(start, i + 1).replace(/,\s*([\]}])/g, '$1');
+        try {
+          const obj = JSON.parse(chunk);
+          if (obj && typeof obj.q === 'string' && Array.isArray(obj.options)) {
+            results.push(obj);
+          }
+        } catch (_) {}
+        start = -1;
+      }
+    }
+  }
+  return results;
+}
+
+function parseAiQuestions(replyText) {
+  let raw = String(replyText || '').replace(/```json|```/gi, '').trim();
+  const firstBracket = raw.indexOf('[');
+  if (firstBracket !== -1) {
+    const lastBracket = raw.lastIndexOf(']');
+    raw = lastBracket > firstBracket
+      ? raw.slice(firstBracket, lastBracket + 1)
+      : raw.slice(firstBracket);
+  }
+
+  const repaired = repairJsonText(raw);
+
+  try {
+    const parsed = JSON.parse(repaired);
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) return parsed.questions;
+  } catch (_) {}
+
+  const extracted = extractQuestionObjects(repaired);
+  if (extracted.length > 0) return extracted;
+
+  throw new Error('AI থেকে পাঠানো প্রশ্নের ফরম্যাট পড়া যায়নি। আবার চেষ্টা করুন।');
+}
+
+function cleanText(str) {
+  return String(str || '')
+    .replace(/\uFFFD+/g, '')
+    .replace(/(?:^|\n)\s*iv\.\s*[^\n]*/gi, '')
+    .replace(/\s*,?\s*ও\s*iv\b/gi, '')
+    .trim();
+}
+
+function isMultiStatement(item) {
+  const combined = `${item.q} ${item.options.join(' ')}`;
+  return /\bi\.\s*/i.test(combined) && /\bii\.\s*/i.test(combined);
+}
+
+function balanceQuestions(list, chapIdx) {
+  const currentChap = chapters[chapIdx];
+  const cleaned = (Array.isArray(list) ? list : [])
+    .filter(item => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2)
+    .map(item => {
+      const opts = item.options.slice(0, 4).map(op => cleanText(op));
+      while (opts.length < 4) opts.push('কোনোটিই নয়');
+      const rawExp = cleanText(item.exp || '');
+      const ans = resolveVerifiedAns(opts, item.ans, item.correct_answer, rawExp);
+      let exp = rawExp;
+      const rightOpt = opts[ans];
+      if (exp && rightOpt && !normalizeAnswerText(exp).includes(normalizeAnswerText(rightOpt))) {
+        exp = `সঠিক উত্তর: ${rightOpt}। ${exp}`;
+      }
+      return {
+        q: cleanText(item.q),
+        options: opts,
+        ans,
+        exp
+      };
+    })
+    .filter(item => item.q.length > 0 && item.options.every(op => op.length > 0));
+
+  const multiPool = cleaned.filter(isMultiStatement);
+  const singlePool = cleaned.filter(item => !isMultiStatement(item));
+
+  const matchedSingle = singlePool.filter(item => {
+    const text = `${item.q} ${item.options.join(' ')} ${item.exp}`;
+    return currentChap.keywords.some(kw => text.includes(kw));
+  });
+
+  const targetMulti = 6;
+  const targetSingle = TOTAL_QUESTIONS - targetMulti;
+
+  const finalSingles = (matchedSingle.length >= 12 ? matchedSingle : singlePool).slice(0, targetSingle);
+  const finalMultis = multiPool.slice(0, targetMulti);
+
+  const combined = [...finalSingles];
+  finalMultis.forEach((mq, idx) => {
+    const insertAt = Math.min(combined.length, Math.floor(((idx + 1) * combined.length) / (finalMultis.length + 1)));
+    combined.splice(insertAt, 0, mq);
+  });
+
+  return combined.slice(0, TOTAL_QUESTIONS);
+}
+
+async function startChapter(idx) {
+  activeChapIdx = idx;
+  const ch = chapters[idx];
+  const modeLabel = mode === 'book' ? 'মূল পাঠ্যবই ও বোর্ড পরীক্ষার প্রশ্ন' : 'নতুন সৃজনশীল ও অনুধাবনমূলক AI প্রশ্ন';
+
+  clearInterval(timerInterval);
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('quizView').style.display = 'block';
+  document.getElementById('questionArea').style.display = 'none';
+  document.getElementById('loadingBox').style.display = 'block';
+  document.getElementById('loadingBox').textContent = `${ch.num}: ${ch.title} — NCTB পাঠ্যবইয়ের আলোকে ঠিক ৩০টি নিখুঁত প্রশ্ন তৈরি হচ্ছে... অপেক্ষা করুন ⏳`;
+
+  const kwString = ch.keywords.join(', ');
+  const prompt = `তুমি একজন অত্যন্ত অভিজ্ঞ এবং কঠোর বাংলাদেশ ও বিশ্বপরিচয় (BGS) শিক্ষক। নিচের নিয়মগুলো নিখুঁতভাবে মেনে চলো:
+১. শুধুমাত্র এবং কেবলমাত্র নবম-দশম শ্রেণির বাংলাদেশ ও বিশ্বপরিচয় পাঠ্যবইয়ের "${ch.num}: ${ch.title}" অধ্যায়ের নির্ধারিত বিষয়বস্তু ও তথ্য (${kwString}) থেকে প্রশ্ন তৈরি করবে। অন্য কোনো অধ্যায়ের কোনো প্রশ্ন বা তথ্য মিশ্রণ করা কঠোরভাবে নিষিদ্ধ।
+২. প্রশ্নের ধরন: ${modeLabel}। প্রশ্ন, সাল, তারিখ, পরিসংখ্যান, অপশন এবং ব্যাখ্যা সম্পূর্ণ নির্ভুল হতে হবে এবং NCTB পাঠ্যবইয়ের তথ্যের সাথে ১০০% মিল থাকতে হবে।
+৩. প্রতিটি প্রশ্নে প্রথমে "correct_answer" ফিল্ডে সঠিক অপশনের হুবহু লেখা লিখবে, তারপর "ans" ফিল্ডে (0, 1, 2 বা 3) সঠিক ইনডেক্স দেবে এবং "exp" ফিল্ডে সঠিক উত্তরের সাথে সামঞ্জস্যপূর্ণ ব্যাখ্যা লিখবে।
+৪. এই অধ্যায় থেকে ঠিক এবং অবিকল ৩০টি (30) MCQ প্রশ্ন তৈরি করো।
+৫. ৩০টি প্রশ্নের মধ্যে ঠিক ৬টি (6টি) প্রশ্ন অবশ্যই "বহুপদী সমাপ্তিসূচক MCQ" হতে হবে। বহুপদী প্রশ্নে শুধু ৩টি রোমান পয়েন্ট থাকবে: "i.", "ii.", "iii." (কখনোই "iv." দেবে না) এবং অপশনগুলো হবে "i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii" ধরনের। বাকি ২৪টি প্রশ্ন সাধারণ একক (জ্ঞান ও অনুধাবনমূলক) MCQ হবে।
+৬. বহুপদী প্রশ্নের "q" ফিল্ডে মূল প্রশ্ন এবং i., ii., iii. পয়েন্টগুলো নতুন লাইন (\\n) দিয়ে সুন্দরভাবে সাজিয়ে লিখবে (উদাহরণ: "নিচের কোন তথ্যগুলো সঠিক?\\ni. প্রথম তথ্য\\nii. দ্বিতীয় তথ্য\\niii. তৃতীয় তথ্য")।
+৭. শুধুমাত্র নিচের JSON ফরম্যাটে উত্তর দেবে, বাইরে একটি অক্ষরও অতিরিক্ত বা Markdown লিখবে না:
+[{"q":"প্রশ্ন","options":["ক অপশন","খ অপশন","গ অপশন","ঘ অপশন"],"correct_answer":"ক অপশন","ans":0,"exp":"পাঠ্যবইয়ের তথ্যের আলোকে সঠিক ও নির্ভুল ব্যাখ্যা"}]`;
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: prompt,
+        chapter: `${ch.num}: ${ch.title}`,
+        isQuiz: true
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    const list = balanceQuestions(parseAiQuestions(data.reply), idx);
+    if (!list.length) throw new Error('প্রশ্ন লোড করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন।');
+    beginSession(list);
+  } catch (e) {
+    document.getElementById('loadingBox').innerHTML = `⚠️ সমস্যা হয়েছে: ${esc(e.message)}<br><br><button class="btn sec" onclick="backToChapters()">ফিরে যাও</button>`;
+  }
+}
+
+function beginSession(list) {
+  activeList = list;
+  curIdx = 0;
+  score = 0;
+  wrongQuestions = [];
+  document.getElementById('loadingBox').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('quizView').style.display = 'block';
+  document.getElementById('questionArea').style.display = 'block';
+  startTimer();
+  showQuestion();
+}
+
+function showQuestion() {
+  answeredCurrent = false;
+  const ch = chapters[activeChapIdx];
+  const item = activeList[curIdx];
+  document.getElementById('qChapTag').textContent = `${ch.num} · ${mode === 'book' ? '📗 বইয়ের প্রশ্ন' : '🤖 AI-নির্মিত'}`;
+  document.getElementById('qProgress').textContent = `প্রশ্ন ${curIdx + 1} / ${activeList.length}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('fbBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('optList').innerHTML = item.options.map((op, i) => `
+    <div class="opt" onclick="selectOption(${i}, this)">
+      <b>${labels[i]})</b> <span>${esc(op)}</span>
+    </div>
+  `).join('');
+}
+
+function selectOption(chosenIdx, el) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  const item = activeList[curIdx];
+  const opts = document.getElementById('optList').querySelectorAll('.opt');
+  const fbBox = document.getElementById('fbBox');
+  const fbTitle = document.getElementById('fbTitle');
+  const fbExp = document.getElementById('fbExp');
+
+  if (chosenIdx === item.ans) {
+    score++;
+    el.classList.add('correct');
+    fbBox.className = 'fb ok';
+    fbTitle.textContent = '✔ সঠিক!';
+  } else {
+    el.classList.add('wrong');
+    opts[item.ans].classList.add('correct');
+    fbBox.className = 'fb bad';
+    fbTitle.textContent = `✘ ভুল। সঠিক উত্তর: ${labels[item.ans]}`;
+    wrongQuestions.push(item);
+  }
+
+  fbExp.textContent = item.exp ? `ব্যাখ্যা: ${item.exp}` : '';
+  fbBox.style.display = 'block';
+
+  const nextBtn = document.getElementById('nextBtn');
+  if (curIdx + 1 < activeList.length) {
+    nextBtn.textContent = 'পরবর্তী প্রশ্ন →';
+    nextBtn.onclick = nextQuestion;
+  } else {
+    nextBtn.textContent = 'ফলাফল দেখো →';
+    nextBtn.onclick = showResult;
+  }
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  curIdx++;
+  if (curIdx < activeList.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  clearInterval(timerInterval);
+  document.getElementById('quizView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+  const ch = chapters[activeChapIdx];
+  const pct = Math.round((score / activeList.length) * 100);
+  document.getElementById('resChapLabel').textContent = `${ch.num} এর ফলাফল`;
+  document.getElementById('resScoreBig').textContent = `${score} / ${activeList.length} (${pct}%)`;
+  document.getElementById('resMsg').textContent = timeExpired
+    ? '⏰ ৩০:০০ মিনিট সময় শেষ হয়ে গেছে! অটোমেটিক সাবমিট হওয়া ফলাফল নিচে দেওয়া হলো।'
+    : (pct >= 80 ? 'দারুণ প্রস্তুতি! এভাবেই চালিয়ে যাও। 🎉' : 'চিন্তা নেই, ব্যাখ্যাগুলো পড়ে আবার চেষ্টা করো। 📖');
+
+  const wrongSec = document.getElementById('wrongSection');
+  const retryBtn = document.getElementById('retryWrongBtn');
+  if (wrongQuestions.length > 0) {
+    wrongSec.style.display = 'block';
+    retryBtn.style.display = 'inline-block';
+    document.getElementById('wrongList').innerHTML = wrongQuestions.map(w => `
+      <div class="wcard">
+        <div class="wq">${esc(w.q)}</div>
+        <div class="wa">✔ সঠিক উত্তর: ${esc(w.options[w.ans])}</div>
+        <div class="we">${esc(w.exp ? 'ব্যাখ্যা: ' + w.exp : '')}</div>
+      </div>
+    `).join('');
+  } else {
+    wrongSec.style.display = 'none';
+    retryBtn.style.display = 'none';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+document.addEventListener('DOMContentLoaded', renderChapters);
+</script>
+</body>
+</html>
